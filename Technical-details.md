@@ -1,48 +1,27 @@
-<html>
-<body>
-<!--StartFragment--><!-- obsidian --><h1 data-heading="Technical details">Technical details</h1>
-<p>← <a class="internal-link" href="Valheim QoL CM" data-href="Valheim QoL CM">Valheim QoL CM</a></p>
-<p>Valheim QoL CM is two .NET assemblies. Gameplay rules live in a library that never mentions Unity or Valheim. The BepInEx plugin is the only part that talks to the game.</p>
+# Technical details
 
-Piece | Project | Target | Job
--- | -- | -- | --
-Rules | ValheimQoLCM.Core | .NET Standard 2.0 | Accept or reject an action, name a row, compute skill loss
-Plugin | ValheimQoLCM | .NET Framework 4.7.2 | BepInEx entry, Jötunn panel, Harmony patches, host-side effects
+← [About the panel](Valheim-QoL-CM)
 
-
-<p>The plugin constant, the panel header, and the docs all use <code>1.5</code>.</p>
-<h2 data-heading="Deeper notes">Deeper notes</h2>
-<ul>
-<li><a class="internal-link" href="BepInEx and Jötunn" data-href="BepInEx and Jötunn">BepInEx and Jötunn</a> — attributes, config, input, GUI, Harmony, and the admin check</li>
-<li><a class="internal-link" href="Item list investigation" data-href="Item list investigation">Item list investigation</a> — localization, <code>m_icons</code>, and which prefab Spawn creates</li>
-</ul>
-<p>Player-facing controls are in <a class="internal-link" href="Features" data-href="Features">Features</a>.</p><!--EndFragment-->
-</body>
-</html># Technical details
-
-← [[[Valheim QoL CM](https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/Valheim%20QoL%20CM)]]
-
-Valheim QoL CM is two .NET assemblies. Gameplay rules live in a library that never mentions Unity or Valheim. The BepInEx plugin is the only part that talks to the game.
+Valheim QoL CM is two .NET assemblies. Gameplay rules live in a library that never mentions Unity or Valheim. The BepInEx plugin is the only part that talks to the game. The panel is a view over those rules.
 
 | Piece | Project | Target | Job |
 | --- | --- | --- | --- |
-| Rules | `ValheimQoLCM.Core` | .NET Standard 2.0 | Accept or reject an action, name a row, compute skill loss |
+| Rules | `ValheimQoLCM.Core` | .NET Standard 2.0 | Accept or reject an action, name a row, stage world modifiers, stage a pick list, format a log line |
 | Plugin | `ValheimQoLCM` | .NET Framework 4.7.2 | BepInEx entry, Jötunn panel, Harmony patches, host-side effects |
 
-Core returns `{ data, error }` through `ActionResult`. A rejected action leaves the previous game state in place. Public types carry XML docs, and the Core rules are what `dotnet test` proves.
+Core returns `{ data, error }` through `ActionResult`. A rejected action leaves the previous game state in place. Public Core types carry XML docs. `dotnet test ValheimQoLCM.sln` proves the Core rules.
 
-The panel (`ConsoleView`) is a view. It lists players, items, and modes, then calls the gameplay services. It does not decide who may be teleported, which prefab may spawn, or what percent a death removes.
+The plugin project still carries decompiled IL. Its nullable analysis is `annotations` until that source is rewritten. That remainder is backlog DEF-005.
 
 ## Where a click goes
 
-1. The local admin clicks a button.
-2. Core checks the request (admin, connected player, quantity, Steam ID, dead character).
-3. `Plugin.Send` writes an action name and its arguments into a `ZPackage`.
-4. If this process is the world host, it applies the action immediately. Otherwise it sends the package to the server peer on the Jötunn RPC `QoLPanel`.
-5. The host checks that the sender is an admin, applies the vanilla effect, and replies with one status line.
-6. That line is appended to the panel console. Closing the panel keeps the lines.
-
-Action names on that RPC:
+1. The admin clicks a button on the panel.
+2. Core checks the request (admin, connected player, quantity, Steam ID, dead character, world-modifier names, pick list).
+3. Local modes (God, Fly, Creative, Free cam, Ghost) call the local player and are recorded immediately.
+4. Host work calls `Plugin.Send`, which writes an action name and its arguments into a `ZPackage`.
+5. If this process is the world host, it applies the action immediately. Otherwise it sends the package to the server peer on the Jötunn RPC `QoLPanel`.
+6. The host checks that the sender is an admin, applies the vanilla effect, and replies with one status line.
+7. `ConsoleManager.Record` stamps the local time, appends `qol-cm.log`, and repaints the Log tab. `SetStatus` does not feed the log.
 
 | Name | Panel control |
 | --- | --- |
@@ -50,17 +29,24 @@ Action names on that RPC:
 | `bring-them` | Bring player to me |
 | `spawn` | Spawn |
 | `grant` | Grant admin |
-| `percent` | Apply skill loss |
+| `world` | World Apply, including the skill-loss overwrite |
 | `tame` | Tame |
 | `kill-enemies` | Kill enemies |
 | `teleport` | Host asks one client to move |
 | `status` | Reply line for the requesting admin |
+| `overwrite-state` | Host tells a client whether skill-loss overwrite is on |
 
-God, Fly, Creative, Free cam, and Ghost stay on the local character. They call vanilla mode methods and do not travel over the RPC. Tame, kill, spawn, teleport, grant, and the skill-loss percent are host work, because they change the world or other players.
+A host that still runs an older plugin answers `Unknown action.` to `world`. World Apply needs this version on the host.
+
+God, Fly, Creative, Free cam, and Ghost do not travel over the RPC. The Pick filter does not either: it is a local Harmony scope around auto-pickup. See [For players](For-players).
+
+## Log buffer
+
+`ActionLog` holds the newest 40 lines of this session, oldest first. A blank message is ignored. The panel line is `[HH:mm:ss] message`. The file keeps its own UTC stamp. Clear log empties the buffer, then records `Log cleared.` It does not truncate the file.
+
+The console text must take its height from the text itself. A fixed preferred height of one line clips every later action (ISS-013).
 
 ## Version string
-
-BepInEx reads `[BepInPlugin]` with `System.Version`. Extra zeros disappear: `0.001` displays as `0.1`, and `1.05` would display as `1.5`. Published strings stay free of that padding.
 
 | Spec | Published string |
 | --- | --- |
@@ -68,13 +54,12 @@ BepInEx reads `[BepInPlugin]` with `System.Version`. Extra zeros disappear: `0.0
 | 002 | `0.2` |
 | 003 | `0.3` |
 | 004 | `0.4` |
-| 005 (current) | `1.5` |
+| 005 through 009 | `1.5` through `1.9` |
+| 010 (current) | `2.10` |
 
-The plugin constant, the panel header, and the docs all use `1.5`.
+The full list is [Version history](Version-history).
 
 ## Deeper notes
 
-- [[[BepInEx and Jötunn](https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/BepInEx%20and%20J%C3%B6tunn)]] — attributes, config, input, GUI, Harmony, and the admin check
-- [[[Item list investigation](https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/Item%20list%20investigation)]] — localization, `m_icons`, and which prefab Spawn creates
-
-Player-facing controls are in [[[Features](https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/Features)]].
+- [BepInEx and Jötunn](BepInEx-and-Jötunn) — load order, the GUI, admin checks, and host authority
+- [Item list investigation](Item-list-investigation) — localization, `m_icons`, and which prefab Spawn creates

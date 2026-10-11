@@ -1,18 +1,35 @@
-Welcome to the Valheim-QoL-CM wiki!
+# Valheim QoL CM
 
-Im organizing this with:
+This wiki is the manual for version **2.10**. The [repository README](https://github.com/LuisbatistaOT/Valheim-QoL-CM) is the short introduction: what the panel is, who it is for, and how to install it. Pages here go further.
 
-**About the Console**
-https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/Valheim-QoL-CM
+Use the sidebar to move between pages. Each page covers one topic and links to the next place you are likely to need.
 
-**Dependencies used**
-https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/BepInEx-and-J%C3%B6tunn
+## Who it is for
 
-**Features**
-https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/Features
+- A player who wants auto-pickup limited to wood, ore, crops, or a list of their own.
+- An admin who runs a local world or a server and wants modes, world modifiers, spawning, and player tools in one panel.
+- Someone changing the code, who needs to know where a click is decided.
 
-**Technical details**
-https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/Technical-details
+## Start here
 
-**Investigation Done to figure out how to show the correct items**
-https://github.com/LuisbatistaOT/Valheim-QoL-CM/wiki/Item-list-investigation
+| If you want to | Read |
+| --- | --- |
+| Install the two DLLs | [Installation](Installation) |
+| Open the panel and tell admins from other players | [Opening the panel](Opening-the-panel) |
+| Use Cheats, World, Spawn, Players, or Log | [For admins](For-admins) |
+| Use the Pick tab | [For players](For-players) |
+| Know what the files next to the plugin mean | [Files beside the plugin](Files-beside-the-plugin) |
+| See what each version changed | [Version history](Version-history) |
+| See how the code is split | [Technical details](Technical-details) |
+
+## What version 2 changed
+
+Version 2 is the tabbed panel. **2.10** is the current build.
+
+- The panel is one wood window with tabs, not the old four-module screen.
+- Admins get Cheats, World, Spawn, Players, Pick, and Log. Other players get Pick alone.
+- World modifiers and the skill-loss overwrite are applied to the world save. The percent slider is gone.
+- The Log tab is a console of actions, stamped with the local time.
+- The hotkey is numpad **+**, or **Shift** and the **=/+** key. Backtick no longer opens the panel unless someone binds it again.
+
+The 1.5 pages that described backtick, a skill-loss slider, and one screen are kept only as history. [Version history](Version-history) lists them.

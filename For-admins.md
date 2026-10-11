@@ -1,0 +1,88 @@
+# For admins
+
+← [Opening the panel](Opening-the-panel)
+
+Admins see six tabs. The panel opens on Cheats. Actions land on the [Log](#log) tab. A player who is not an admin never sees these tabs. They see [Pick](For-players) alone.
+
+A dead character cannot toggle Ghost, and cannot use Tame or Kill enemies. The log says `Character is dead.`
+
+## Cheats
+
+God and Fly are one centered row. Creative and Free cam are the next. Ghost is the same size, centered under them. Tame and Kill enemies match the two columns. Each mode button toggles **your** character and shows On or Off. Turning one off leaves the others alone.
+
+| Button | What it does |
+| --- | --- |
+| God | Vanilla god mode |
+| Fly | Vanilla debug fly. The plugin remembers this for the next session. A missing value starts off. |
+| Creative | Vanilla no placement cost |
+| Free cam | Vanilla free camera |
+| Ghost | Vanilla ghost mode, so enemies ignore you |
+
+| Button | What it does |
+| --- | --- |
+| Tame | Asks the host to tame creatures the vanilla tame command would tame. The log reports how many. |
+| Kill enemies | Asks the host to kill untamed enemies within 1000 of you. Players, tamed creatures, and creatures that are building pieces stay. The log reports how many. |
+
+These five modes stay on the local character. Tame and Kill enemies run on the host.
+
+## World
+
+A row of presets, then five stepped rows. Each row is a caption, a slider, and the step name.
+
+| Preset | Combat | Death penalty | Resources | Raids | Portals |
+| --- | --- | --- | --- | --- | --- |
+| Normal | Normal | Normal | Normal | Normal | Normal |
+| Casual | Very easy | Casual | More | None | Casual |
+| Easy | Easy | Normal | Normal | Less | Normal |
+| Hard | Hard | Normal | Normal | More | Normal |
+| Hardcore | Very hard | Hardcore | Normal | More | Hard |
+
+| Modifier | Steps, left to right |
+| --- | --- |
+| Combat | Very easy, Easy, Normal, Hard, Very hard |
+| Death penalty | Casual, Very easy, Easy, Normal, Hard, Hardcore |
+| Resources | Much less, Less, Normal, More, Much more, Most |
+| Raids | None, Much less, Less, Normal, More, Much more |
+| Portals | Casual, Normal, Hard, Very hard |
+
+When the tab opens, the marks show the world save. A preset moves all five. Dragging one slider keeps the other four and shows **Custom**. **Apply** stays gray while the staged steps match the world. Leaving the tab or closing the panel discards staged changes.
+
+**Overwrite Skill loss to 0%** is staged with the steps. Click it, then Apply. While it is applied, a death removes no skill level, including on Hardcore. The death penalty still decides what happens to items. A preset or a slider turns the staged overwrite off; click it again before Apply to keep it.
+
+Apply writes the matching global keys into the world save and sends them to every peer. Choosing Normal clears that family's keys. Apply does not touch `passivemobs`, `nobuildcost`, `nomap`, `playerevents`, or `fire`.
+
+The host stores `on` or `off` in `qol-cm-skill-overwrite.txt` beside the plugin. Clients that run the plugin receive it. The old percent slider is gone.
+
+## Spawn
+
+Rows use in-game item names. The filter matches those names. A row is listed only when that prefab is the one Spawn creates and its icon list has at least one icon. Shared names also show the prefab. How that rule was found is [Item list investigation](Item-list-investigation).
+
+Quantity is `-`, the number, `+`, `x10`, and Max Stack. Quality is the next row. Spawn stays gray until an item is clicked. Choosing an item sets quantity and quality to 1. `x10` multiplies by 10, capped at 100. Max Stack uses the vanilla stack size, capped at 100. Values outside 1 through 100 do not spawn. Quality cannot pass the item's vanilla maximum.
+
+With no other player highlighted, items spawn at your feet. Highlight another player and they spawn at that player's feet.
+
+## Players
+
+Connected players are rows. Your row is marked `(you)`. Click a row to highlight it.
+
+| Button | When it works | What it does |
+| --- | --- | --- |
+| Bring me to player | Another player is highlighted | Moves you to that player |
+| Bring player to me | Another player is highlighted | Moves that player to you |
+| Grant admin | Another player is highlighted, then clicked again | Adds that player's Steam ID to the vanilla admin list |
+
+The three stay gray until another player is selected. Highlighting yourself leaves them gray.
+
+Grant admin is a two-click confirm. If that connection exposes no Steam ID, a text field appears. Type one 17-digit ID and confirm again. An ID already on the list is reported and left as it is. There is no ban button.
+
+## Log
+
+A black box, a thin light-grey edge, white monospace text. One action is one line: `[HH:mm:ss] message`, local time, 24-hour.
+
+Recorded: God, Fly, Creative, Free cam, Ghost, Tame, Kill enemies, Bring me to player, Bring player to me, Spawn, Grant admin, World Apply, Apply pick filter, and Clear log. A failed action records its error. A host reply is recorded too.
+
+Not recorded: tab clicks, the credit link, selecting a player or an item, a bad quantity or quality, and the Pick tab's own status line.
+
+**Clear log** empties the box and writes `Log cleared.` as the new first line. It does not delete `qol-cm.log`. Closing the panel keeps the lines. Restarting the game clears the box. The box holds the newest 40 lines of this session.
+
+The file beside the plugin keeps the full history. Its stamp is UTC. The panel stamp is local. See [Files beside the plugin](Files-beside-the-plugin).
