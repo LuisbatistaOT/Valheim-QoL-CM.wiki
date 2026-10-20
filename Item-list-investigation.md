@@ -2,7 +2,7 @@
 
 ← [Technical details](Technical-details)
 
-The item spawner has to show the name a player recognizes, and it has to spawn a drop that player can pick up. The first list did neither reliably. Spec 003 found the naming bugs in play. Spec 004 (version 0.4) is the fix that 2.10 still uses. Spec 009 added the same catalog to the Pick search, and ranks an exact match ahead of a partial one.
+The item spawner has to show the name a player recognizes, and it has to spawn a drop that player can pick up. The first list did neither reliably. Spec 003 found the naming bugs in play. Spec 004 (version 0.4) is the fix that 2.16 still uses for items. Spec 009 added the same catalog to the Pick search, and ranks an exact match ahead of a partial one. Spec 014 adds creature rows beside that item list. A creature is a prefab with a character and no item drop, and not the player. The icon rule still decides which item rows appear.
 
 ## What showed up in game
 

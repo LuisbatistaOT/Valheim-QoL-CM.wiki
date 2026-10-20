@@ -2,7 +2,18 @@
 
 ← [Home](Home)
 
-**2.10** is the current version. The panel header, BepInEx, and the two release DLLs use that string. Specs 005 through 009 keep `1.N`. Specs 001 through 004 keep `0.001`, `0.2`, `0.3`, and `0.4`. BepInEx parses versions with `System.Version`, so a padded string such as `0.002` would display as `0.2`.
+**2.16** is the current version. The panel header, BepInEx, and the two release DLLs use that string. Specs 011 through 015 keep `2.11` through `2.15` in their own specs; they landed in this same panel. Specs 005 through 009 keep `1.N`. Specs 001 through 004 keep `0.001`, `0.2`, `0.3`, and `0.4`. BepInEx parses versions with `System.Version`, so a padded string such as `0.002` would display as `0.2`.
+
+## 2.16
+
+Specs 011 through 016. Manual play passed 2026-10-20.
+
+- Kill enemies claims the creature, applies the vanilla lethal hit, and sets health to zero if the creature is still standing. The count includes a creature only when it is no longer standing. Players, tamed creatures, and piece-characters stay.
+- A saved Fly Off stays off, including a leftover fly flag from an earlier session. A player who is not an admin does not get fly turned on at login.
+- Spawn uses the number in the quantity box, from 1 to 100, and saves each stack. `At` on the Spawn tab names who receives it. It starts as you. Bring me to player and Bring player to me put `At` back on you. Spawn and Players show their own status lines.
+- The Spawn list includes creatures: a prefab with a character, no item drop, and not the player. Choosing a creature replaces Quality with Stars, 0, 1, or 2. Spawn creates that many wild creatures.
+- A sun or moon sits under the minimap for every player with the plugin. The time beside it is the in-game time of day. Sunrise reads `06:00` and sunset reads `18:00`. Sleep and a time skip follow the game. The clock is not written to the Log.
+- On a crafting station, a magnifier sits just left of the Craft tab. The list narrows to that station's recipes. Typing in the box does not trigger game keys such as `E`. Closing the window, Enter, clicking a recipe, or Craft clears the term. The search cannot add a recipe the station did not already offer.
 
 ## 2.10
 

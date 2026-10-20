@@ -5,19 +5,19 @@
 The plugin loads as a normal BepInEx 5 plugin and refuses to start unless Jötunn is already present. It does not ship either dependency.
 
 ```csharp
-[BepInPlugin("valheim.qol.cm", "Valheim QoL CM", "2.10")]
+[BepInPlugin("valheim.qol.cm", "Valheim QoL CM", "2.16")]
 [BepInDependency(Jotunn.Main.ModGuid, BepInDependency.DependencyFlags.HardDependency)]
 public sealed class Plugin : BaseUnityPlugin
 ```
 
-`Awake` patches this assembly with Harmony, registers the RPC `QoLPanel`, loads the pick filter, builds the panel, and logs `Valheim QoL CM 2.10 loaded.`
+`Awake` patches this assembly with Harmony, registers the RPC `QoLPanel`, loads the pick filter, builds the panel, and logs `Valheim QoL CM 2.16 loaded.`
 
 ## What BepInEx owns
 
 - **Discovery.** Both DLLs sit in `BepInEx\plugins\ValheimQoLCM\`. BepInEx loads `ValheimQoLCM.dll`. That project references `ValheimQoLCM.Core.dll`, so both files have to be copied.
 - **Config file.** `BepInEx\config\valheim.qol.cm.cfg`, from the plugin GUID.
   - `Input` / `TogglePanel` — open and close. Default is numpad +, or Shift and the =/+ key. A saved backtick, Ctrl+Tab, or `Plus` binding is rewritten.
-  - `Cheats` / `Fly` — the saved fly choice for this character. A missing value is off.
+  - `Cheats` / `Fly` — the saved fly choice for this character. A missing value is off. A saved Off writes fly off for a living admin.
 - **Logging.** Failures on the host go through Jötunn's logger as well as the status reply. Panel actions also go to `qol-cm.log`. See [Files beside the plugin](Files-beside-the-plugin).
 
 The skill-loss percent is not a config entry. `DeathPenalty` / `SkillLossPercent` belonged to 1.6. Jötunn may warn that the key is missing. The overwrite flag lives in `qol-cm-skill-overwrite.txt`.

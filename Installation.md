@@ -2,7 +2,7 @@
 
 ← [Home](Home)
 
-Version 2.10 needs Valheim, BepInEx 5.4.23.5 (BepInExPack Valheim), and Jötunn 2.30.1 already loaded. This plugin does not download either dependency.
+Version 2.16 needs Valheim, BepInEx 5.4.23.5 (BepInExPack Valheim), and Jötunn 2.30.1 already loaded. This plugin does not download either dependency.
 
 ## Files to copy
 
@@ -27,6 +27,7 @@ A dedicated server uses the same two files in that server's `BepInEx\plugins\Val
 | Skill-loss overwrite | The host, and each client that should keep skills on death. A client without the plugin follows the world's death penalty for skills. |
 | Pick filter | Each player who wants filtered auto-pickup. The list is stored on that install. |
 | Cheats, Spawn, Players, Log | The admin's install. The host applies Spawn, Tame, Kill enemies, teleports, Grant admin, and World Apply. |
+| Clock and crafting search | Each player who should see them. A player without the plugin sees neither. |
 
 ## First admin
 

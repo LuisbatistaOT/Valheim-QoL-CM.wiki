@@ -55,7 +55,9 @@ The console text must take its height from the text itself. A fixed preferred he
 | 003 | `0.3` |
 | 004 | `0.4` |
 | 005 through 009 | `1.5` through `1.9` |
-| 010 (current) | `2.10` |
+| 010 | `2.10` |
+| 011 through 015 | `2.11` through `2.15` in those specs; this panel reads `2.16` |
+| 016 (current) | `2.16` |
 
 The full list is [Version history](Version-history).
 

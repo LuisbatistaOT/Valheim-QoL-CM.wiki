@@ -6,7 +6,9 @@ Join a world and press numpad **+**, or hold **Shift** and press the **=/+** key
 
 Closing only hides the panel. God, Fly, Creative, Free cam, Ghost, tamed animals, killed enemies, spawned items, granted admins, applied world modifiers, the pick filter, and the Log lines stay as they were.
 
-The panel waits until a character is in the world. The header reads `Valheim QoL - CM` and `Version 2.10`. **By Alfamud** at the bottom right opens the repository.
+The panel waits until a character is in the world. The header reads `Valheim QoL - CM` and `Version 2.16`. **By Alfamud** at the bottom right opens the repository.
+
+Everyone with the plugin also sees the clock under the minimap and Search on a crafting station. Those two do not depend on the panel being open.
 
 ## Admins and other players
 
